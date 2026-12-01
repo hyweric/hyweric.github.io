@@ -229,6 +229,12 @@ img {
 .project-visual--volumetric img {
   object-fit: contain;
 }
+.project-visual--schematic {
+  background: #000;
+}
+.project-visual--schematic img {
+  object-fit: contain;
+}
 .display-spec {
   display: flex;
   flex-direction: column;
