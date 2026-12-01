@@ -14,7 +14,7 @@ In each cell, the outer pair converts input voltage to current and the inner pai
 
 <div class="ftc-gallery">
   <figure><a href="figures/vga-branch-sizing.jpg"><img src="figures/vga-branch-sizing.jpg" alt="Sizing testbench with a 340 µA tail source for the inner pair and a 200 µA source for the outer pair"></a><figcaption>One gain cell in the sizing notebook. The inner pair uses the smaller load resistors to accommodate its higher bias current.</figcaption></figure>
-  <figure><a href="figures/vga-bandwidth.png"><img src="figures/vga-bandwidth.png" alt="Simulated bandwidth versus gain for the three cascaded cells"></a><figcaption>Across the full control-voltage sweep, the −3 dB bandwidth fell from 2.19 GHz at low gain to 1.03 GHz at high gain.</figcaption></figure>
+  <figure><a href="figures/vga-gain-control.png"><img src="figures/vga-gain-control.png" alt="Original ngspice trace of three-stage VGA gain in dB versus control voltage"></a><figcaption>The ngspice sweep shows the three-stage VGA crossing unity gain near 0.30 V. Gain rises almost linearly in dB before leveling off.</figcaption></figure>
 </div>
 
 | VGA simulation | Result |
