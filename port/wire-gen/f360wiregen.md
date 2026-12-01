@@ -19,8 +19,6 @@
 
 - [**Usage Instructions**](https://apps.autodesk.com/FUSION/en/Detail/HelpDoc?appId=1866257341742728249&appLang=en&os=Mac)
 
-- [**GitHub**](https://github.com/hyweric/F360WireGenerator)
-
 ---
 
 ## Overview

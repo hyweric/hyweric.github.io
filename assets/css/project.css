@@ -316,3 +316,42 @@
     grid-template-columns: 1fr;
   }
 }
+
+vga-slideshow {
+  display: block;
+  min-width: 0;
+}
+.amplifier-study vga-slideshow img {
+  height: clamp(13rem, 26vw, 22rem);
+  object-fit: contain;
+  background: #000;
+}
+.amplifier-study vga-slideshow .vga-readout {
+  width: min(100%, 278px);
+  margin-inline: auto;
+  background: transparent;
+}
+.vga-slideshow-controls:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.75rem;
+}
+.vga-slideshow-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  color: inherit;
+  background: var(--paper);
+  font: inherit;
+  cursor: pointer;
+}
+.vga-slideshow-controls [role="status"] {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.amplifier-study .pdf {
+  margin: 1.5rem 0 0.5rem;
+}
