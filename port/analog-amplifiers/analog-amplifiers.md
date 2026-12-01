@@ -31,6 +31,11 @@ I used three modified Cherry–Hooper cells in series to attenuate strong signal
 
 The inner pair runs at 340 µA, or 1.7 times the outer pair’s 200 µA. I widened the inner transistors for higher transconductance and reduced their load resistors from 3.23 to 1.90 kΩ. That kept the DC voltage drop the same while extending bandwidth.
 
+<figure>
+  <img src="figures/vga-chain.png" width="1521" height="846" alt="Three differential VGA cells connected in series with a shared gain-control voltage.">
+  <figcaption>Three-cell VGA</figcaption>
+</figure>
+
 <div class="amplifier-results vga-results">
 
 <figure>

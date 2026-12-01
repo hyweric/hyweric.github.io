@@ -268,8 +268,14 @@
 }
 
 /* Keep circuit captures at their native aspect ratios beside the simulation data. */
+.amplifier-study > p {
+  max-width: none;
+}
 .amplifier-study figure {
   margin: 0;
+}
+.amplifier-study > figure {
+  margin: 1.5rem 0;
 }
 .amplifier-study figure img {
   display: block;
