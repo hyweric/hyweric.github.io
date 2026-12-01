@@ -2,21 +2,6 @@
 
 <!-- Dividers that come from notion are redundant since the headings itself make it a divider. Video links, PDFs, and columns also have to be reformatted. -->
 
-<!-- Top 3 columns have to be formatted in this exact div structure.  -->
-<div class="image-column-container">
-    <div class="image-column">
-        <strong>Project Status:</strong> Completed
-    </div>
-    <div class="image-column">
-        <strong>Project Type:</strong> School Project
-    </div>
-    <div class="image-column">
-        <strong>Created on:</strong> May 2025
-    </div>
-</div>
-
----
-
 ## Overview
 
 As part of Physics Mechanics/E&M lab, my lab group was tasked to create two projects that solved a social issue and applied concepts learned in the course. We decided that the best excuse to make a launcher was to call it a trash sorter. I worked on the hardware and electrical component of each project, with more specifics underneath.

@@ -1,18 +1,3 @@
-
-<div class="image-column-container">
-    <div class="image-column">
-        <strong>Project Status:</strong> Completed
-    </div>
-    <div class="image-column">
-        <strong>Project Type:</strong> Robotics
-    </div>
-    <div class="image-column">
-        <strong>Created on:</strong> Jun 2024
-    </div>
-</div>
-
----
-
 ## Overview
 
 A quadruped designed to climb vertical surfaces using active suction. Paper Published @ IRC IEEE 2024.

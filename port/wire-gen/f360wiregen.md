@@ -1,18 +1,3 @@
-
-<div class="image-column-container">
-    <div class="image-column">
-        <strong>Project Status:</strong> Completed
-    </div>
-    <div class="image-column">
-        <strong>Project Type:</strong> Extension
-    </div>
-    <div class="image-column">
-        <strong>Created on:</strong> 2023 - 2024
-    </div>
-</div>
-
----
-
 **Links:**
 
 - [**Download From Fusion 360 App Store**](https://apps.autodesk.com/FUSION/en/Detail/Index?id=1866257341742728249&appLang=en&os=Win64)

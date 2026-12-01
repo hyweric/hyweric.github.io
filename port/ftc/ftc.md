@@ -1,5 +1,3 @@
-**Project Status:** Completed
-
 <strong> Overview: </strong>  As a part of the three-person hardware team of First Tech Challenge (FTC) Team 13356, I’ve worked on various assemblies found in FTC robots, such as drivetrains, intakes, slide systems, and more, to compete in tournaments. Throughout this journey, I’ve acquired valuable skills including computer-aided design (CAD), manufacturing, mechanical design concepts, and diligent testing.
 
 <strong> Accomplishments: </strong> Over the past three years, our team has consistently ranked among the top 30 teams out of 7,000 active teams worldwide. In the past two years, we have been the Winning Alliance Captain at the Northern California States. Additionally, for three consecutive years, we’ve qualified for the Maryland Tech Invitational, a selective competition featuring the top 40 teams globally based solely on robot performance.

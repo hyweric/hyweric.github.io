@@ -1,18 +1,3 @@
-
-<div class="image-column-container">
-    <div class="image-column">
-        <strong>Project Status:</strong> Completed
-    </div>
-    <div class="image-column">
-        <strong>Project Type:</strong> Software
-    </div>
-    <div class="image-column">
-        <strong>Created on:</strong> Dec 26th, 2023
-    </div>
-</div>
-
----
-
 ### [Report (Embedded Below)](https://hyweric.github.io/OpticalFlowKanard-HTML/)
 
 ---

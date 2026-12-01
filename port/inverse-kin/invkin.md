@@ -1,15 +1,5 @@
 <div id = "divider"></div>
-<div class="image-column-container" style="max-width: none; margin-bottom:20px;">
-    <div class="image-column">
-        <strong>Project Status:</strong> Completed
-    </div>
-    <div class="image-column">
-        <strong>Project Type:</strong> Personal Tool
-    </div>
-    <div class="image-column">
-        <strong>Created on:</strong> Oct 16, 2023
-    </div>
-</div>
+<p class="creation-date">2023</p>
 
 ---
 **Links:** 

@@ -271,9 +271,6 @@
 .amplifier-study figure {
   margin: 0;
 }
-.amplifier-study > figure {
-  margin: 1.5rem 0;
-}
 .amplifier-study figure img {
   display: block;
   width: 100%;
@@ -311,46 +308,33 @@
   text-align: right;
   white-space: nowrap;
 }
+.vga-results {
+  grid-template-columns: minmax(0, 36rem) minmax(15rem, 20rem);
+}
+.vga-results table {
+  max-width: 20rem;
+  font-size: 0.92rem;
+}
+.vga-results :is(th, td) {
+  padding-block: 0.45rem;
+}
+.vga-cell-crop {
+  position: relative;
+  aspect-ratio: 690 / 740;
+  overflow: hidden;
+}
+/* Show the circuit bounds within the 866 × 777 screenshot. */
+.amplifier-study .vga-cell-crop img {
+  position: absolute;
+  top: calc(-20 / 740 * 100%);
+  left: calc(-99 / 690 * 100%);
+  width: calc(866 / 690 * 100%);
+  max-width: none;
+}
 @media (max-width: 900px) {
   .amplifier-results {
     grid-template-columns: 1fr;
   }
-}
-
-vga-slideshow {
-  display: block;
-  min-width: 0;
-}
-.amplifier-study vga-slideshow img {
-  height: clamp(13rem, 26vw, 22rem);
-  object-fit: contain;
-  background: #000;
-}
-.amplifier-study vga-slideshow .vga-readout {
-  width: min(100%, 278px);
-  margin-inline: auto;
-  background: transparent;
-}
-.vga-slideshow-controls:not([hidden]) {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  margin-top: 0.75rem;
-}
-.vga-slideshow-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  color: inherit;
-  background: var(--paper);
-  font: inherit;
-  cursor: pointer;
-}
-.vga-slideshow-controls [role="status"] {
-  font-size: 0.88rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
 }
 .amplifier-study .pdf {
   margin: 1.5rem 0 0.5rem;
