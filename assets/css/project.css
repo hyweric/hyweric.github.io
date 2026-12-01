@@ -266,3 +266,53 @@
     padding-top: 1rem;
   }
 }
+
+/* Keep circuit captures at their native aspect ratios beside the simulation data. */
+.amplifier-study figure {
+  margin: 0;
+}
+.amplifier-study > figure {
+  margin: 1.5rem 0;
+}
+.amplifier-study figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0;
+}
+.amplifier-study figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.amplifier-results {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 3rem);
+  align-items: start;
+}
+.amplifier-results table {
+  display: table;
+  width: 100%;
+  font-size: 1rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+.amplifier-results th,
+.amplifier-results td {
+  padding: 0.65rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.amplifier-results :is(th, td):last-child {
+  padding-left: 1rem;
+  text-align: right;
+  white-space: nowrap;
+}
+@media (max-width: 900px) {
+  .amplifier-results {
+    grid-template-columns: 1fr;
+  }
+}
