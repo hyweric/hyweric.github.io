@@ -21,9 +21,9 @@ A five-transistor amplifier uses local feedback to drive a push-pull pair. That 
 
 </div>
 
-<iframe class="pdf" src="gm-boosting-sizing-notebook.pdf" title="gₘ-Boosting Sizing Notebook PDF"></iframe>
+<iframe class="pdf" src="gm-boosting-sizing-notebook.pdf?v=2" title="gₘ-Boosting Sizing Notebook PDF"></iframe>
 
-[Open the sizing notebook (PDF)](gm-boosting-sizing-notebook.pdf)
+[Open the sizing notebook (PDF)](gm-boosting-sizing-notebook.pdf?v=2)
 
 ## Variable gain amplifier
 
