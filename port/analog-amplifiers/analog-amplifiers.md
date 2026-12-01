@@ -21,6 +21,10 @@ A five-transistor amplifier uses local feedback to drive a push-pull pair. That 
 
 </div>
 
+<iframe class="pdf" src="gm-boosting-sizing-notebook.pdf?v=2" title="gₘ-Boosting Sizing Notebook PDF"></iframe>
+
+[Open the sizing notebook (PDF)](gm-boosting-sizing-notebook.pdf?v=2)
+
 ## Variable gain amplifier
 
 I used three modified Cherry–Hooper cells in series to attenuate strong signals and amplify weak ones. I swept the feedback resistance of one cell to find its tuning range, then placed a PMOS transistor across each feedback resistor so one control voltage could tune the whole chain.
