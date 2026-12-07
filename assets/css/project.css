@@ -284,10 +284,15 @@
   margin: 0;
   border-radius: 0;
 }
-.amplifier-study figcaption {
-  margin-top: 0.4rem;
-  color: var(--muted);
-  font-size: 0.88rem;
+.amplifier-study > .clgb-receiver {
+  max-width: 36rem;
+}
+.clgb-loop-plots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 3rem);
+  max-width: 54rem;
+  margin: 1.5rem 0 2rem;
 }
 .amplifier-results {
   display: grid;
@@ -339,6 +344,11 @@
 }
 @media (max-width: 900px) {
   .amplifier-results {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .clgb-loop-plots {
     grid-template-columns: 1fr;
   }
 }
