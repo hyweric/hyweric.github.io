@@ -316,6 +316,11 @@
   display: grid;
   gap: 1rem;
 }
+.clgb-response-plots figcaption {
+  margin-top: 0.4rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
 .clgb-results :is(th, td):nth-child(2) {
   padding-left: 0.75rem;
   text-align: right;

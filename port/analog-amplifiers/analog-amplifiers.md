@@ -48,9 +48,11 @@ The updated CLGB worked with both 6 and 12 nF loads. The AC simulations show 10.
 <div class="clgb-response-plots">
   <figure>
     <img src="figures/clgb-output-impedance.png?v=2" width="892" height="403" alt="Simulated output impedance with a low-frequency plateau at 10.78 Ω before it rolls off.">
+    <figcaption>Output impedance vs. frequency</figcaption>
   </figure>
   <figure>
     <img src="figures/clgb-closed-loop-gain.png?v=2" width="1500" height="820" alt="Simulated closed-loop AC response, with 0 dB gain at low frequency and a marker near −3 dB at 1.62 MHz.">
+    <figcaption>Closed-loop gain vs. frequency</figcaption>
   </figure>
 </div>
 
