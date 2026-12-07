@@ -29,56 +29,45 @@ We chose to use closed-loop gₘ boosting because it directly raises the output 
 
 A simpler five-transistor operational transconductance amplifier (5T OTA) has fewer stacked transistors and fewer headroom restrictions, which is beneficial with a supply voltage of just 1.2 V. The signal input is applied to the 5T OTA. It enters a differential input pair, which converts the difference in the voltages into differing branch currents. The tail transistor sets the total bias current that is used by the OTA.
 
-We used resistive feedback to increase the OTA gain. This allows a small output error to produce large corrections at the output-stage control nodes. The OTA feeds into a push-pull output stage. The level-conversion transistors set the correct gate-bias voltage for the NMOS, and the diode-connected MOSFETs convert changes in branch current into gate voltages for the output transistors. This dictates how much current is sourced or sunk from the output into the load capacitor.
+We used resistive feedback to increase the OTA gain. I made the feedback resistance tunable so the local loop gain and output resistance can be adjusted. A small output error can then produce large corrections at the output-stage control nodes. The OTA feeds into a push-pull output stage. The level-conversion transistors set the correct gate-bias voltage for the NMOS, and the diode-connected MOSFETs convert changes in branch current into gate voltages for the output transistors. This dictates how much current is sourced or sunk from the output into the load capacitor.
 
 We added feedback that enters the negative input terminal of the 5T OTA. The OTA compares the output voltage to the input voltage and tries to minimize their difference. This makes it a unity-gain buffer. With local feedback, we push our output resistance to approximately 1/[(<var>g</var><sub>mn</sub> + <var>g</var><sub>mp</sub>)(1 + <var>T</var>)], where <var>T</var> is the loop gain. When the local feedback loop is closed, it moves the output pole to a higher frequency and reduces the phase lag toward the amplifier’s unity-gain frequency.
 
 When the two OTA inputs are approximately equal, the differential pair has balanced branch currents. The output stage balances sourcing and sinking currents, resulting in a net zero current supplied to the load capacitor under steady-state conditions.
 
 <figure>
-  <img src="figures/clgb-schematic.jpg" width="871" height="411" alt="Stage 2 schematic showing the 5T OTA, level conversion, and push-pull output driving the capacitive load.">
+  <img src="figures/clgb-schematic.png" width="1747" height="871" alt="Updated Stage 2 schematic with tunable feedback resistance controlled by Vres, level conversion, and a push-pull output.">
 </figure>
 
 ### Stage 2 simulation results
 
-We performed an AC simulation to characterize the closed-loop output impedance, which was 17 Ω at low frequency. Using a first-order RC approximation, this corresponds to an output pole frequency of 780 kHz with a 12 nF load.
+The updated CLGB worked with both 6 and 12 nF loads. The AC simulations show 10.78 Ω output resistance at low frequency, 0 dB closed-loop DC gain, and a −3 dB bandwidth of 1.62 MHz. These are results for Stage 2 on its own in Cadence. The stage remains to be integrated into the full amplifier.
 
-By probing the local feedback path, we observed that with a 12 nF capacitive load, the CLGB achieved a phase margin of 83.09° and a gain margin of 37.16 dB, with a unity-loop-gain frequency of 772.6 kHz.
+<div class="amplifier-results clgb-results">
 
-The CLGB had a gain of 0 dB at low frequencies, which is expected for a unity-gain buffer. With a 12 nF capacitive load, the −3 dB closed-loop bandwidth was approximately 891.25 kHz. Beyond this frequency, the gain decreases because poles are introduced by the boost amplifier and the push-pull output stage.
-
-<div class="clgb-loop-plots">
-
-<figure>
-  <img src="figures/clgb-output-impedance.png" width="579" height="821" alt="Stage 2 output impedance stays near 17 Ω at low frequency and then decreases with frequency. The vertical scale represents Ω.">
-</figure>
-
-<figure>
-  <img src="figures/clgb-loop-stability.png" width="577" height="821" alt="Loop-gain magnitude in blue and phase in green for the CLGB stage driving a 12 nF load.">
-</figure>
-
+<div class="clgb-response-plots">
+  <figure>
+    <img src="figures/clgb-output-impedance.png?v=2" width="892" height="403" alt="Simulated output impedance with a low-frequency plateau at 10.78 Ω before it rolls off.">
+  </figure>
+  <figure>
+    <img src="figures/clgb-closed-loop-gain.png?v=2" width="1500" height="820" alt="Simulated closed-loop AC response, with 0 dB gain at low frequency and a marker near −3 dB at 1.62 MHz.">
+  </figure>
 </div>
 
-<div class="amplifier-results">
-
-<figure>
-  <img src="figures/clgb-closed-loop-gain.png" width="1120" height="877" alt="Closed-loop gain is 0 dB at low frequency and rolls off near the 891.25 kHz marker.">
-</figure>
-
-| Stage 2 at 12 nF | Simulated value |
-| --- | --- |
-| Low-frequency gain | 0 dB (unity) |
-| Closed-loop bandwidth (−3 dB) | 891.25 kHz |
-| Low-frequency output resistance | 17 Ω |
-| Local phase margin | 83.09° |
-| Local gain margin | 37.16 dB |
-| Unity-loop-gain frequency | 772.6 kHz |
-| Quiescent current | 13.484 µA |
-| Quiescent power at 1.2 V | 16.18 µW |
+| Specification | Target | New result |
+| --- | --- | --- |
+| Supply voltage | 1.2 V | 1.2 V |
+| Capacitive load | 6–12 nF | Works for both |
+| Output resistance | ≤10.8 Ω | 10.78 Ω |
+| Phase margin | ≥50° | 63.6° |
+| Stage 2 current | ≤13.6 µA | 12.365 µA |
+| Stage 2 DC power | ≤16.32 µW | 14.84 µW |
+| Closed-loop DC gain | 0 dB | 0 dB |
+| Closed-loop −3 dB bandwidth | 1 MHz overall | 1.62 MHz |
+| Unity-loop-gain frequency | N/A | 2.2654 MHz |
+| Gain margin | N/A | 19.526 dB |
 
 </div>
-
-The total quiescent current of the CLGB was 13.484 µA, which meets the allocated current budget of 13.6 µA. The 5T OTA consumes 3.852 µA, while the remaining 9.632 µA is distributed across the current mirror and push-pull circuitry. The quiescent power consumption of the CLGB is 16.18 µW at 1.2 V. These are results for Stage 2 on its own in Cadence. The stage remains to be integrated into the full amplifier.
 
 ## Project 2 - Variable gain amplifier
 
