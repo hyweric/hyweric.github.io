@@ -1,14 +1,14 @@
 ## Project 1 - Closed-loop gₘ‑boosting output stage
 
-We began designing a low-power amplifier capable of driving large capacitive loads for wireless power transfer (WPT) applications. It is a three-stage architecture designed to run on 18 µA of quiescent current at 1.2 V and drive loads from 6 to 12 nF. I worked on transistor-level design, sizing, and simulations of the closed-loop gₘ‑boosting (CLGB) stage. I also worked on behavioral modeling.
+I worked on transistor-level design, sizing, and simulations of the closed-loop gₘ‑boosting (CLGB) stage for a low-power wireless power transfer (WPT) amplifier. The three-stage amplifier is designed to run on 18 µA of quiescent current at 1.2 V and drive loads from 6 to 12 nF. I also worked on behavioral modeling.
 
 ### Where the amplifier sits
 
-Our amplifier sits right after a sensor. A coil picks up power and data, and the power goes to a rectifier and a low-dropout regulator (LDO). The LDO generates a steady 1.2 V supply voltage that powers up our amplifier. Our amplifier is a driver. It puts the voltage on the 12 nF capacitor at the ADC input.
+The amplifier sits right after a sensor. A coil picks up power and data, and the power goes to a rectifier and a low-dropout regulator (LDO). The LDO generates a steady 1.2 V supply voltage that powers the amplifier. The amplifier puts the voltage on the 12 nF capacitor at the ADC input.
 
 A traditional successive-approximation register (SAR) ADC uses an internal capacitor to charge and hold the voltage before conversion. When the sampling switch closes, it generates a transient current spike, which can drop the input voltage. A large capacitor is often placed at the ADC input to decrease the sampling kickback and improve sampling accuracy. However, for the driving amplifier, this introduces two major problems.
 
-- **Slew rate.** The slew rate on a capacitor is directly proportional to its charging current (<var>I</var> = <var>C</var><sub>L</sub> d<var>V</var>/d<var>t</var>). For a 12 nF load and a 100 mV voltage step, directing all 18 µA into the capacitor would take 66.7 µs to charge it. To achieve the target slew rate of 0.09 V/µs, we need a peak current of 1.08 mA.
+- **Slew rate.** The slew rate on a capacitor is directly proportional to its charging current (<var>I</var> = <var>C</var><sub>L</sub> d<var>V</var>/d<var>t</var>). For a 12 nF load and a 100 mV voltage step, directing all 18 µA into the capacitor would take 66.7 µs to charge it. The target slew rate of 0.09 V/µs requires a peak current of 1.08 mA.
 - **Stability.** The output pole frequency is inversely proportional to the load capacitance, at 1/(2π<var>R</var><sub>out</sub><var>C</var><sub>L</sub>). This increased capacitance can reduce phase margin, which increases ringing.
 
 <figure class="clgb-receiver">
@@ -17,7 +17,7 @@ A traditional successive-approximation register (SAR) ADC uses an internal capac
 
 ### Two paths to the 12 nF load
 
-We started with Xu et al.’s original design, which consists of three stages. The initial folded-cascode gain stage amplifies the input signal and sets most of the gain in the whole circuit. A closed-loop gₘ‑boosting stage drives the output with a low output resistance to increase the output pole frequency and improve stability. The current-reuse stacked (CRS) stage is added to improve the slew rate by supplying a surge of transient current when there is a difference between the input pins.
+The amplifier is based on Xu et al.’s three-stage design. The initial folded-cascode gain stage amplifies the input signal and sets most of the gain in the whole circuit. A closed-loop gₘ‑boosting stage drives the output with a low output resistance to increase the output pole frequency and improve stability. The current-reuse stacked (CRS) stage is added to improve the slew rate by supplying a surge of transient current when there is a difference between the input pins.
 
 <figure>
   <img src="figures/clgb-block-diagram.png" width="1246" height="357" alt="The small-signal path goes from the folded-cascode gain stage through the isolation buffer and CLGB stage to the 12 nF load. The large-step path goes through a level shifter and the CRS stage to the same load.">
@@ -25,13 +25,13 @@ We started with Xu et al.’s original design, which consists of three stages. T
 
 ### How the CLGB stage works
 
-We chose to use closed-loop gₘ boosting because it directly raises the output pole. For a traditional amplifier, increasing the transconductance by increasing the output-stage bias current is infeasible under our 18 µA requirement. We also considered pole-zero cancellation, but the output pole frequency changes when the load capacitance changes, and we wanted this amplifier to work for variable loads of 6 to 12 nF.
+I used closed-loop gₘ boosting because it directly raises the output pole. Increasing the transconductance through output-stage bias current would exceed the 18 µA budget. Pole-zero cancellation was another option, but the output pole frequency moves as the load varies from 6 to 12 nF.
 
 A simpler five-transistor operational transconductance amplifier (5T OTA) has fewer stacked transistors and fewer headroom restrictions, which is beneficial with a supply voltage of just 1.2 V. The signal input is applied to the 5T OTA. It enters a differential input pair, which converts the difference in the voltages into differing branch currents. The tail transistor sets the total bias current that is used by the OTA.
 
-We used resistive feedback to increase the OTA gain. I made the feedback resistance tunable so the local loop gain and output resistance can be adjusted. A small output error can then produce large corrections at the output-stage control nodes. The OTA feeds into a push-pull output stage. The level-conversion transistors set the correct gate-bias voltage for the NMOS, and the diode-connected MOSFETs convert changes in branch current into gate voltages for the output transistors. This dictates how much current is sourced or sunk from the output into the load capacitor.
+I used resistive feedback to increase the OTA gain. I made the feedback resistance tunable so the local loop gain and output resistance can be adjusted. A small output error can then produce large corrections at the output-stage control nodes. The OTA feeds into a push-pull output stage. The level-conversion transistors set the correct gate-bias voltage for the NMOS, and the diode-connected MOSFETs convert changes in branch current into gate voltages for the output transistors. This dictates how much current is sourced or sunk from the output into the load capacitor.
 
-We added feedback that enters the negative input terminal of the 5T OTA. The OTA compares the output voltage to the input voltage and tries to minimize their difference. This makes it a unity-gain buffer. With local feedback, we push our output resistance to approximately 1/[(<var>g</var><sub>mn</sub> + <var>g</var><sub>mp</sub>)(1 + <var>T</var>)], where <var>T</var> is the loop gain. When the local feedback loop is closed, it moves the output pole to a higher frequency and reduces the phase lag toward the amplifier’s unity-gain frequency.
+I fed the output back to the negative input of the 5T OTA. The OTA compares the output voltage to the input voltage and tries to minimize their difference. This makes it a unity-gain buffer. Local feedback lowers the output resistance to approximately 1/[(<var>g</var><sub>mn</sub> + <var>g</var><sub>mp</sub>)(1 + <var>T</var>)], where <var>T</var> is the loop gain. When the local feedback loop is closed, it moves the output pole to a higher frequency and reduces the phase lag toward the amplifier’s unity-gain frequency.
 
 When the two OTA inputs are approximately equal, the differential pair has balanced branch currents. The output stage balances sourcing and sinking currents, resulting in a net zero current supplied to the load capacitor under steady-state conditions.
 
