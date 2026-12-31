@@ -23,6 +23,8 @@ A handheld persistence-of-vision display with a rotating RGB LED array.
 
 ## Electronics
 
+I decided to remove the top interface PCB from the design.
+
 - STM32WB55 microcontroller with Bluetooth Low Energy
 - 12 × 24 array: 288 RGB pixels, controlled through 1:12 multiplexed scanning
 - BLDC motor drive
