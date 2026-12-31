@@ -38,27 +38,6 @@ All technical components completed by me. Partial funding from grants, Ray, and 
     </div>
 </div>
 
-## First Signs of Walking
-
-<div class="image-column-container">
-    <div class="image-column">
-        <h3> Baby Steps - First (Failed) Walk Test 8/24 </h3>
-        <video width="80%" muted loop controls playsinline preload="metadata">
-            <source src="climber-vids/dogclip5.mov" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        <h4>Lesson: Feet can't stay planted on the ground => alternate in cycle</h4>
-    </div>
-    <div class="image-column">
-        <h3>Single Leg Implemented Simulation 7/24 </h3>
-        <video width="80%" muted loop controls playsinline preload="metadata">
-             <source src="climber-vids/dogclip6.mp4" type="video/mp4">
-            Your browser does not support the video tag.
-        </video>
-        <h4>Sin-Step with Servo Smoothing</h4>
-    </div>
-</div>
-
 ---
 ## Inverse Kinematics Test
 
