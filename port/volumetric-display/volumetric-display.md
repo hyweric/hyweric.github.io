@@ -4,6 +4,7 @@ A handheld persistence-of-vision display with a rotating RGB LED array.
 	<figure>
 		<h3 class="media-title">Display Assembly</h3>
 		<img src="../../assets/img/projects-img/volumetric-assembly.png" alt="Assembly drawing showing the upright LED array, controller board, and rotating base" />
+		<figcaption>I removed the top interface PCB for a simpler look.</figcaption>
 	</figure>
 	<div class="layout-sample pcb-layout-views">
 		<figure>
@@ -22,8 +23,6 @@ A handheld persistence-of-vision display with a rotating RGB LED array.
 - [**GitHub**](https://github.com/hyweric/Electronic-Volumetric-Display)
 
 ## Electronics
-
-I decided to remove the top interface PCB from the design.
 
 - STM32WB55 microcontroller with Bluetooth Low Energy
 - 12 × 24 array: 288 RGB pixels, controlled through 1:12 multiplexed scanning
