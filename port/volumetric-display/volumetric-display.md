@@ -1,17 +1,20 @@
 A handheld persistence-of-vision display with a rotating RGB LED array.
 
 <div class="volumetric-gallery">
-	<figure class="schematic-sample">
-		<h3 class="media-title">Schematic Samples</h3>
-		<img src="../../assets/img/projects-img/electronic-hourglass-schematics.png" alt="Six-panel schematic sample for the electronic hourglass display" />
+	<figure>
+		<h3 class="media-title">Display Assembly</h3>
+		<img src="../../assets/img/projects-img/volumetric-assembly.png" alt="Assembly drawing showing the upright LED array, controller board, and rotating base" />
 	</figure>
-	<figure class="layout-sample">
-		<h3 class="media-title">Finished PCB Layout</h3>
-		<div class="pcb-layout-views">
+	<div class="layout-sample pcb-layout-views">
+		<figure>
+			<h3 class="media-title">Finished PCB Layout</h3>
 			<img src="../../assets/img/projects-img/volumetric-pcb-finished-render.png" alt="Green rendered view of the finished volumetric display LED array, control, power, and motor boards" />
-			<img src="../../assets/img/projects-img/volumetric-pcb-finished-layout.png" alt="Routed copper layout of the finished volumetric display LED array, control, power, and motor boards" />
-		</div>
-	</figure>
+		</figure>
+		<figure>
+			<h3 class="media-title">Schematic Samples</h3>
+			<img src="../../assets/img/projects-img/electronic-hourglass-schematics.png" alt="Six schematic panels for the volumetric display" />
+		</figure>
+	</div>
 </div>
 
 **Links:**
